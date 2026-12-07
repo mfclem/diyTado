@@ -914,10 +914,11 @@ function getPresence_(homeId) {
  * TADO_FENCE_RADIUS_M script property (default 400 m when not set).
  *
  * tado° encodes distance as a dimensionless relativeDistanceFromHomeFence (rel)
- * via rel = log10(1 + x/radius) / (log10(1 + x/radius) + 1.23456789), where x
- * is the actual distance in metres from the fence. Inverting and adding radius
- * to get distance from the home centre gives:
- *   x = radius * 10^(rel * 1.23456789 / (1 - rel))
+ * via rel = 1 / (1 + (d0/d)^(1/3)) = cbrt(d) / (cbrt(d) + cbrt(d0)), where d is
+ * the distance in metres from the fence and d0 = 9200 m. Inverting gives the
+ * distance from the fence, and adding radius gives the distance from the home
+ * centre:
+ *   distance = radius + d0 * (rel / (1 - rel))^3
  *
  * @param  {Array|null} mobileDevices  Raw getMobileDevices array, or null.
  * @return {number|null}               Distance from home in metres, or null.
@@ -938,7 +939,7 @@ function getDistanceFromHome_(mobileDevices) {
   if (best === null) return null;
   if (best.atHome) return 0;
   var radius = Number(PropertiesService.getScriptProperties().getProperty('TADO_FENCE_RADIUS_M')) || 400;
-  return radius * Math.pow(10, best.rel * 1.23456789 / (1 - best.rel));
+  return radius + 9200 * Math.pow(best.rel / (1 - best.rel), 3);
 }
 
 function tadoClient_() {
