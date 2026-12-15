@@ -1,26 +1,56 @@
 metadata:
   name: Maison / Absent - Tado
-  description: Active Presence Tado (Home) lorsque je rentre à la maison et le désactive (Away) lorsque je suis absent
+  description: Active Presence Tado lorsque je rentre à la maison et le désactive lorsque je suis absent
 
 automations:
-  - name: Maison
+  - name: Maison (Presence on)
     starters:
-      - type: home.state.HomePresence
-        state: HomePresenceMode
-        is: HOME
+      #- type: home.state.HomePresence
+      #  state: HomePresenceMode
+      #  is: HOME
+      - type: device.state.Brightness
+        device: presence - Chauffage
+        state: brightness
+        lessThan: 50
     actions:
       - type: device.command.OnOff
         devices:
-          - Presence - Chauffage
+          - presence - Chauffage
         on: true
 
-  - name: Absent
+  - name: Maison (Notification)
     starters:
-      - type: home.state.HomePresence
-        state: HomePresenceMode
-        is: AWAY
+      - type: device.state.OnOff
+        device: presence - Chauffage
+        state: on
+        is: true
+    actions:
+      - type: home.command.Notification
+        title: 🏠 Présence
+        body: Le chauffage passe en mode Maison.
+
+  - name: Absent (Presence off)
+    starters:
+      #- type: home.state.HomePresence
+      #  state: HomePresenceMode
+      #  is: AWAY
+      - type: device.state.Brightness
+        device: presence - Chauffage
+        state: brightness
+        greaterThanOrEqualTo: 50
     actions:
       - type: device.command.OnOff
         devices:
-          - Presence - Chauffage
+          - presence - Chauffage
         on: false
+
+  - name: Absent (Notification)
+    starters:
+      - type: device.state.OnOff
+        device: presence - Chauffage
+        state: on
+        is: false
+    actions:
+      - type: home.command.Notification
+        title: 🏠❌ Absence
+        body: Le chauffage passe en mode Absent.

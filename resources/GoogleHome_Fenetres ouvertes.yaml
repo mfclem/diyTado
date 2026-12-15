@@ -3,7 +3,7 @@ metadata:
   description: Active le mode open window Tado dans le Séjour / la Chambre quand une fenêtre est ouverte pour y couper le chauffage
 
 automations:
-  - name: Fenêtre Séjour ouverte (chauffage Séjour off)
+  - name: Fenêtre Séjour ouverte (Chauffage off)
     starters:
       - type: device.state.OpenClose
         device: Séjour open window - Séjour
@@ -14,11 +14,30 @@ automations:
         devices:
           - Séjour open window mode - Séjour
         on: true
+
+  - name: Fenêtre Séjour ouverte (Notification chauffage off)
+    starters:
+      - type: device.state.OnOff
+        device: Séjour open window mode - Séjour
+        state: on
+        is: true
+    actions:
       - type: home.command.Notification
         title: 🛋️ Fenêtre ouverte
-        body: Le chauffage du Séjour a été coupé.
+        body: Le chauffage du Séjour est coupé.
 
-  - name: Fenêtre Chambre ouverte (chauffage Chambre off)
+  - name: Fenêtre Séjour ouverte (Notification chauffage on)
+    starters:
+      - type: device.state.OnOff
+        device: Séjour open window mode - Séjour
+        state: on
+        is: false
+    actions:
+      - type: home.command.Notification
+        title: 🛋️ Fenêtre ouverte
+        body: Le chauffage du Séjour est rétabli.
+
+  - name: Fenêtre Chambre ouverte (Chauffage off)
     starters:
       - type: device.state.OpenClose
         device: Chambre open window - Chambre
@@ -29,7 +48,25 @@ automations:
         devices:
           - Chambre open window mode - Chambre
         on: true
-      - type: home.command.Notification
-        title: 🛏️ Fenêtre ouverte
-        body: Le chauffage de la Chambre a été coupé.
 
+  - name: Fenêtre Chambre ouverte (Notification chauffage off)
+    starters:
+      - type: device.state.OnOff
+        device: Chambre open window mode - Chambre
+        state: on
+        is: true
+    actions:
+      - type: home.command.Notification
+        title: 🛏 Fenêtre ouverte
+        body: Le chauffage de la Chambre est coupé.
+
+  - name: Fenêtre Chambre ouverte (Notification chauffage on)
+    starters:
+      - type: device.state.OnOff
+        device: Chambre open window mode - Chambre
+        state: on
+        is: false
+    actions:
+      - type: home.command.Notification
+        title: 🛏 Fenêtre ouverte
+        body: Le chauffage de la Chambre est rétabli.

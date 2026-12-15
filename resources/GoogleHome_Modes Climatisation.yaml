@@ -50,6 +50,9 @@ automations:
       - type: device.command.SetFanSpeed
         devices: Climatiseur - Séjour
         fanSpeed: mid
+      - type: home.command.Notification
+        title: ❄️ Clim Jour
+        body: Climatiseur à 25°C, ventilation moyenne.
 
   - name: Mode Jour (Climatiseur off)
     starters:
@@ -88,6 +91,9 @@ automations:
       - type: device.command.ActivateScene
         devices: Climatiseur off
         activate: true
+      - type: home.command.Notification
+        title: ❄️ Clim Jour
+        body: Le climatiseur est arrêté.
 
   - name: Mode Jour Boost (Climatiseur on)
     starters:
@@ -125,6 +131,9 @@ automations:
       - type: device.command.SetFanSpeed
         devices: Climatiseur - Séjour
         fanSpeed: mid
+      - type: home.command.Notification
+        title: ❄️ Clim Jour Boost
+        body: Climatiseur à 23°C, ventilation moyenne.
 
   - name: Mode Jour Boost (Climatiseur off)
     starters:
@@ -163,6 +172,9 @@ automations:
       - type: device.command.ActivateScene
         devices: Climatiseur off
         activate: true
+      - type: home.command.Notification
+        title: ❄️ Clim Jour Boost
+        body: Le climatiseur est arrêté.
 
   # ---------------------------------------------------------- #
   # ------------- Modes NUIT (Climatiseur on/off) ------------ #
@@ -203,6 +215,9 @@ automations:
       - type: device.command.SetFanSpeed
         devices: Climatiseur - Séjour
         fanSpeed: auto
+      - type: home.command.Notification
+        title: ❄️ Clim Nuit
+        body: Climatiseur à 23°C, ventilation automatique.
 
   - name: Mode Nuit (Climatiseur off)
     starters:
@@ -241,6 +256,9 @@ automations:
       - type: device.command.ActivateScene
         devices: Climatiseur off
         activate: true
+      - type: home.command.Notification
+        title: ❄️ Clim Nuit
+        body: Le climatiseur est arrêté.
 
   - name: Mode Nuit Boost (Climatiseur on)
     starters:
@@ -278,6 +296,9 @@ automations:
       - type: device.command.SetFanSpeed
         devices: Climatiseur - Séjour
         fanSpeed: high
+      - type: home.command.Notification
+        title: ❄️ Clim Nuit Boost
+        body: Climatiseur à 20°C, ventilation haute.
 
   - name: Mode Nuit Boost (Climatiseur off)
     starters:
@@ -316,6 +337,9 @@ automations:
       - type: device.command.ActivateScene
         devices: Climatiseur off
         activate: true
+      - type: home.command.Notification
+        title: ❄️ Clim Nuit Boost
+        body: Le climatiseur est arrêté.
 
   # ---------------------------------------------------------- #
   # --------------- Modes OFF (Climatiseur off) -------------- #
@@ -357,3 +381,6 @@ automations:
       - type: device.command.ActivateScene
         devices: Climatiseur off
         activate: true
+      - type: home.command.Notification
+        title: ❄️ Clim Off
+        body: Le climatiseur est arrêté.
