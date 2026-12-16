@@ -142,17 +142,22 @@ function checkAirComfortAlerts_(homeId) {
   console.log("Air Comfort: " + JSON.stringify(comfort, null, 2));
   var roomsById    = indexRoomsById_(rooms);
   var roomAlerts   = {};  // roomName → [conditions that passed cooldown]
+  var presence = getPresence_(homeId);
 
   // Check per-room conditions.
   comfort.comfort.forEach(function (r) {
-    var roomName = roomsById[String(r.roomId)]
-                     ? roomsById[String(r.roomId)].name
-                     : 'Room ' + r.roomId;
+    var room = roomsById[String(r.roomId)];
+    var roomName = room ? room.name : 'Room ' + r.roomId;
 
     var conditions = [];
-    if (r.temperatureLevel === 'COLD') conditions.push('froid');
-    else if (r.temperatureLevel === 'HOT') conditions.push('chaud');
-    if (r.humidityLevel === 'MUGGY') conditions.push('lourd');
+    if (r.temperatureLevel === 'COLD') {
+      if (presence === 'HOME') conditions.push('froid');
+      if ((room && room.sensorDataPoints && room.sensorDataPoints.humidity && room.sensorDataPoints.humidity.percentage) > 50) conditions.push('condensation');
+    }
+    else if (r.temperatureLevel === 'HOT') {
+      if (presence === 'HOME') conditions.push('chaud');
+    }
+    if (r.humidityLevel === 'MUGGY') conditions.push('moite');
 
     conditions.forEach(function (cond) {
       var key     = NOTIF_LAST_KEY_PREFIX + r.roomId + '_' + cond;
@@ -173,7 +178,6 @@ function checkAirComfortAlerts_(homeId) {
 
   // Check home-level freshness — only notify when someone is home.
   if (comfort.freshness.value === 'STALE') {
-    var presence = getPresence_(homeId);
     if (presence === 'HOME') {
       var key     = NOTIF_LAST_KEY_PREFIX + 'STALE';
       var lastStr = props.getProperty(key);
