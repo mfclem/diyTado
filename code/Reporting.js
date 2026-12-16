@@ -152,7 +152,7 @@ function checkAirComfortAlerts_(homeId) {
     var conditions = [];
     if (r.temperatureLevel === 'COLD') {
       if (presence === 'HOME') conditions.push('froid');
-      if ((room && room.sensorDataPoints && room.sensorDataPoints.humidity && room.sensorDataPoints.humidity.percentage) > 50) conditions.push('condensation');
+      if ((room && room.sensorDataPoints && room.sensorDataPoints.humidity && room.sensorDataPoints.humidity.percentage) > 60) conditions.push('condensation');
     }
     else if (r.temperatureLevel === 'HOT') {
       if (presence === 'HOME') conditions.push('chaud');
